@@ -1,0 +1,5 @@
+fastapi>=0.111
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+pymupdf>=1.24
+glmocr[selfhosted] @ git+https://github.com/zai-org/glm-ocr.git

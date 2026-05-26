@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Markdrop OCR</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true"></span>
+          <div>
+            <span class="app-kicker">Personal document lab</span>
+            <h1>Markdrop OCR</h1>
+            <p>PDF locali, Markdown pulito, preview immediata.</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button id="newButton" class="secondary-action" type="button">Nuovo PDF</button>
+          <a class="download hidden" id="downloadLink" href="#" download>Scarica .md</a>
+        </div>
+      </header>
+
+      <section class="workspace">
+        <aside class="pane document-pane">
+          <div class="pane-progress hidden" id="progress" aria-hidden="true">
+            <div></div>
+          </div>
+          <div class="document-controls">
+            <div class="document-heading">
+              <div>
+                <span class="eyebrow">Sorgente</span>
+                <h2 id="fileName">Nessun PDF caricato</h2>
+                <p id="status">Carica un PDF per visualizzarlo.</p>
+              </div>
+              <span class="status-chip" id="statusChip">In attesa</span>
+            </div>
+            <label class="dropzone" id="dropzone">
+              <input id="fileInput" type="file" accept="application/pdf,.pdf" />
+              <span>Trascina qui il PDF</span>
+              <strong>Scegli dal Mac</strong>
+            </label>
+            <button id="convertButton" type="button" disabled>Converti in Markdown</button>
+          </div>
+          <div class="pages" id="pages">
+            <div class="empty-preview">Anteprima PDF</div>
+          </div>
+        </aside>
+
+        <section class="pane markdown-pane">
+          <div class="markdown-toolbar">
+            <div>
+              <span class="eyebrow">Risultato</span>
+              <h2 id="resultTitle">Markdown</h2>
+              <p id="wordCount">Nessun contenuto generato</p>
+            </div>
+            <div class="markdown-actions">
+              <div class="view-toggle" aria-label="Modalita visualizzazione markdown">
+                <button id="rawViewButton" type="button" class="active">Raw</button>
+                <button id="previewViewButton" type="button">Preview</button>
+              </div>
+              <button id="copyButton" type="button" disabled>Copia</button>
+            </div>
+          </div>
+          <div class="markdown-body">
+            <textarea id="markdownOutput" spellcheck="false" placeholder="Il markdown comparira' qui dopo la conversione."></textarea>
+            <article id="renderedMarkdown" class="rendered-markdown hidden" aria-live="polite"></article>
+          </div>
+        </section>
+      </section>
+    </main>
+    <script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [["$", "$"], ["\\(", "\\)"]],
+          displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+          processEscapes: true,
+          macros: {
+            arctg: "\\operatorname{arctg}",
+            arcctg: "\\operatorname{arcctg}",
+            arcsen: "\\operatorname{arcsen}",
+            tg: "\\operatorname{tg}",
+            ctg: "\\operatorname{ctg}",
+            sen: "\\operatorname{sen}"
+          }
+        },
+        svg: {
+          fontCache: "global"
+        },
+        startup: {
+          typeset: false
+        }
+      };
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+    <script defer src="/static/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.python-version
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments and local config
+.venv/
+.venv-*/
+.venv-sdk/
+.env
+.env.*
+!.env.example
+
+# Runtime output and local input files
+NEXT_STEPS.md
+glmocr-web-jobs/
+raw/*
+!raw/.gitkeep
+
+# External SDK checkout used for local editable installs
+vendor/*
+!vendor/.gitkeep
+
+# OS and editor files
+.DS_Store
+.idea/
+.vscode/
